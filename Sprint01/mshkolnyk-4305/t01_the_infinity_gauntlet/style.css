@@ -1,0 +1,16 @@
+body {
+	position: relative;
+    text-align: center;
+}
+
+#gauntlet {
+	height: 320px;
+}
+
+.man {
+	height: 80px;
+}
+
+#gauntlet:hover ~ .man-container .man-gone {
+	opacity: 0;
+}

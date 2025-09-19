@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Marvelous list</title>
+        <meta name="description" content="t07. Marvelous list">
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap"
+              rel="stylesheet">
+    </head>
+<body>
+    <h1>Marvelous list</h1>
+    
+    <div class="container">
+        <ul id="film-list">
+            <li onclick="showFilmDetails('django_unchained')">Django Unchained</li>
+            <li onclick="showFilmDetails('interstellar')">Interstellar</li>
+            <li onclick="showFilmDetails('the_dark_knight')">The Dark Knight</li>
+        </ul>
+
+        <div id="film-details">
+            <div class="film-info-container">
+                <p id="film-title">Select a film</p>
+                <p><strong></strong> <span id="film-date"></span></p>
+                
+                <div id="film-actors">
+                    <!-- actors will be inserted here -->
+                    <script src="js/script.js"></script>
+                </div> 
+
+                <p><strong></strong> <span id="film-info"></span></p>
+            </div>
+
+            <img id="film-poster" src="" alt="">
+        </div>
+    </div>
+</body>
+</html>

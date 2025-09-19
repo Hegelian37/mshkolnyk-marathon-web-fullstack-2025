@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Oscorp</title>
+		<meta name="description" content="t06. Oscorp">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+    <header>
+        <div class="top-bar">
+            <span class="logo">OSCORP</span>
+            <nav>
+                <a href="#">About</a>
+                <a href="#">Service</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search">
+            </div>
+            <span class="phone">Phone: +5551234567</span>
+        </div>
+        <nav class="breadcrumbs">
+            <a href="#">Home</a> / <span>Catalog</span>
+        </nav>
+    </header>
+    <main>
+        <div class="under-header">
+            <h1>Catalog</h1>
+            <div class="filters">
+                <button>Weapon ✓</button>
+                <button>Powerful ✓</button>
+                <button>Side Contracts ✓</button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="checkboxes">
+                <div class="checkboxes-actual">
+                    <h4>Weapon Type</h4>
+                    <input type="checkbox" id="chk1" checked><label for="chk1">MBT</label>
+                    <br><input type="checkbox" id="chk2"><label for="chk2">Utility Vehicle</label>
+                    <br><input type="checkbox" id="chk3"><label for="chk3">SAM</label>
+                    <br><input type="checkbox" id="chk4"><label for="chk4">Fighter</label>
+                    <br><input type="checkbox" id="chk5"><label for="chk5">CAS</label>
+                </div>
+                <div class="price-section">
+                    <h4>Price</h4>
+                    <input type="range" id="priceRange" min="0" max="75000000" step="1000000" value="37500000"
+                    oninput="updatePriceValue(this.value)">
+                    <p class="p-container">
+                        <span>0</span>
+                        <span id="priceValue">75,000,000</span>
+                    </p>
+                </div>
+            </div>
+            <section class="products">
+                <a href="card.html" class="product-link">
+                    <div class="product-card">
+                        <img src="assets/images/m1a2.png" class="image-catalog" alt="M1A2 Abrams">
+                        <h2>M1A2 OSMOD</h2>
+                        <p class="price">$7,499,000.00</p>
+                        <p class="availability available">available</p>
+                        <button>BUY</button>
+                    </div>
+                </a>
+                <a href="#" class="product-link">
+                    <div class="product-card">
+                        <img src="assets/images/hmmwv.png" class="image-catalog" alt="HMMVW">
+                        <h2>HMMWV OSMOD</h2>
+                        <p class="price">$74,999.00</p>
+                        <p class="availability not-available">not available</p>
+                        <button class="disabled" disabled>BUY</button>
+                    </div>
+                </a>
+                <a href="#" class="product-link">
+                    <div class="product-card">
+                        <img src="assets/images/a10.png" class="image-catalog" alt="A10 Warthog">
+                        <h2>A10 OSMOD</h2>
+                        <p class="price">$39,999,000.00</p>
+                        <p class="availability not-available">not available</p>
+                        <button class="disabled" disabled>BUY</button>
+                    </div>
+                </a>
+                <a href="#" class="product-link">
+                    <div class="product-card">
+                        <img src="assets/images/f35.png" class="image-catalog" alt="F35 Thunderbird">
+                        <h2>F35 OSMOD</h2>
+                        <p class="price">$29,999,000.00</p>
+                        <p class="availability not-available">not available</p>
+                        <button class="disabled" disabled>BUY</button>
+                    </div>
+                </a>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>Copyright &copy; 2025 | OSCORP Military Marketplace | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

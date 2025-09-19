@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Superhero Application</title>
+		<meta name="description" content="t08. Superhero Application">
+		<link rel="stylesheet" href="style.css">
+	</head>
+<body>
+    <h1>Superhero Form</h1>
+    <form>
+        <fieldset>
+            <legend>About the Superhero</legend>
+            <div class="inline-group">
+                <label for="real-name">Real Name</label>
+                <input type="text" id="real-name" name="real-name" placeholder="Superhero real name" required autofocus>
+                <label for="hero-name">Superhero Name</label>
+                <input type="text" id="hero-name" name="hero-name" placeholder="Superhero alias">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="1" max="999" step="1">
+            </div>
+            <p></p>
+            <label for="about" id="label-text">About</label>
+            <textarea id="about" name="about" rows="5" maxlength="500" placeholder="Information about the superhero, max 500 symbols"></textarea>
+            <p></p>
+            <label for="photo" id="label-photo">Photo:</label>
+            <input type="file" class="input-photo" id="photo" name="photo">
+        </fieldset>
+        <fieldset>
+            <legend>Powers</legend>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="powers" value="telekinesis"> Telekinesis</label>
+                <label><input type="checkbox" name="powers" value="strength"> Super strength or speed</label>
+                <label><input type="checkbox" name="powers" value="shapeshifting"> Shapeshifting</label>
+                <label><input type="checkbox" name="powers" value="flight"> Flight</label>
+                <label><input type="checkbox" name="powers" value="elemental"> Elemental control</label>
+                <label><input type="checkbox" name="powers" value="other"> Other</label>
+            </div>
+            <p></p>
+            <label for="control-level" id="control-label">Level of control:</label>
+            <input type="range" id="control-level" name="control-level" min="0" max="10" step="1">
+        </fieldset>
+        <fieldset>
+            <legend>Origin of Powers</legend>
+            <div class="radio-group">
+                <label><input type="radio" name="origin" value="unknown"> Unknown</label>
+                <label><input type="radio" name="origin" value="lab"> Freak lab accident</label>
+                <label><input type="radio" name="origin" value="chosen"> Chosen by an ancient wise being</label>
+                <label><input type="radio" name="origin" value="alien"> The superhero is not human</label>
+                <label><input type="radio" name="origin" value="other"> Other</label>
+            </div>
+        </fieldset>
+        <fieldset class="buttons">
+            <button type="reset">CLEAR</button>
+            <button type="submit">SEND</button>
+        </fieldset>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>WhoIsWho</title>
+        <meta name="description" content="t08. WhoIsWho">
+        <style>
+            table, th, td {
+                border: 1px solid black;
+                border-collapse: collapse;
+                padding: 5px;
+            }
+
+            select, button {
+                margin: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Parsing CSV data</h2>
+        <form id="uploadForm">
+            <input type="file" name="csvFile" accept=".csv" required />
+            <button type="submit">Upload</button>
+        </form>
+        <div id="filters"></div>
+        <table id="csvTable"></table>
+
+        <script src="script.js"></script>
+    </body>
+</html>

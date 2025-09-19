@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+            <title>Upgrade Human</title>
+            <meta name="description" content="t11. Upgrade Human">
+            <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <h1>Upgrade Human</h1>
+        <div id="container">
+            <div id="human-section">
+                <h2>Human</h2>
+                <img id="human-image" src="https://img.freepik.com/premium-vector/man-is-standing-doodle-style-isolated-white-background_9385-1617.jpg?semt=ais_hybrid" alt="Human">
+                <p><strong>First Name:</strong> <span id="first-name"></span></p>
+                <p><strong>Last Name:</strong> <span id="last-name"></span></p>
+                <p><strong>Gender:</strong> <span id="gender"></span></p>
+                <p><strong>Age:</strong> <span id="age"></span></p>
+                <p><strong>Calories:</strong> <span id="calories"></span></p>
+                <button onclick="human.sleepFor()">Sleep</button>
+                <button onclick="human.feed()">Eat</button>
+                <button id="transform-button" onclick="transformToSuperhero()">Turn into Superhero</button>
+                <p id="message1"></p>
+            </div>
+            
+            <div id="superhero-section" style="display: none;">
+                <h2>Superhero</h2>
+                <img id="superhero-image" src="https://cdn.vectorstock.com/i/500p/83/28/cartoon-successful-man-or-businessman-flying-vector-35548328.jpg" alt="Superhero">
+                <p><strong>First Name:</strong> <span id="sh-first-name"></span></p>
+                <p><strong>Last Name:</strong> <span id="sh-last-name"></span></p>
+                <p><strong>Superpower:</strong> <span id="superpower"></span></p>
+                <button onclick="superhero.fly()">Fly</button>
+                <button onclick="superhero.fightWithEvil()">Fight Evil</button>
+                <p id="message2"></p>
+            </div>
+        </div>
+        
+        <script src="js/script.js"></script>
+    </body>
+
+</html>

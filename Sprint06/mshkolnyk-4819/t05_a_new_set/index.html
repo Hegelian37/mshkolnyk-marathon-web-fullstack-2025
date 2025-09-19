@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>A new set</title>
+        <meta name="description" content="t05. A new set">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <fieldset id="field-post">
+            <label>POST</label><br>
+            <pre><code>
+Array
+{
+    [name] => Dr. Stephen Vincent Strange
+    [email] => dr_strange@gmail.com
+    [age] => 43
+    [description] => Dormammu, I've come to bargain!
+    [photo] => dr_strange.jpeg
+}
+            </code></pre>
+        </fieldset>
+        <form action="/submit" method="POST" enctype="multipart/form-data">
+            <fieldset>
+                <legend>About candidate</legend>
+                <div class="inline-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Tell your name" required autofocus>
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Tell your e-mail">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="1" max="999" step="1">
+                </div>
+                <p></p>
+                <label for="about" id="label-text">About</label>
+                <textarea id="about" name="about" rows="5" maxlength="500" placeholder="Tell about yourself, max 500 symbols"></textarea>
+                <p></p>
+                <label for="photo" id="label-photo">Your photo:</label>
+                <input type="file" class="input-photo" id="photo" name="photo">
+            </fieldset>
+
+            <fieldset class="buttons">
+                <button type="reset">CLEAR</button>
+                <button type="submit">SEND</button>
+            </fieldset>
+        </form>
+
+        <script src="optional.js"></script>
+    </body>
+</html>

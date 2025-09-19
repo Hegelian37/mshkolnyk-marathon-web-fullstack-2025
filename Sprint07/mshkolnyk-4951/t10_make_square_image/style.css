@@ -1,0 +1,38 @@
+body {
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.form-container {
+    background: #ffffff;
+    color: #000000;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 512px;
+    padding: 5px;
+}
+
+input[type="text"]:focus {
+    border: 3px solid #007BFF;
+    outline: none;
+}
+
+button {
+    padding: 6px 12px;
+}
+
+canvas {
+    margin: 5px;
+    max-width: 1920px;
+    max-height: 1920px;
+}
+
+#output {
+    gap: 5px;
+}

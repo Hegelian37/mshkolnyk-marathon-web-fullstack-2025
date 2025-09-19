@@ -1,0 +1,201 @@
+* {
+	font-family: 'Times New Roman', sans-serif;
+}
+
+body {
+    background: #f3d250;
+    place-items: center;
+}
+
+.div1, .div2, .div3,
+.div4, .div5, .div6,
+.div7, .div8, .div9,
+.div10, .div11, .div12,
+.div13, .div14, .div15 {
+    padding: 16px 16px 16px 16px;
+    background: #ededec;
+}
+
+.parent-html, .parent-css, .parent-protocols {
+	display: grid;
+	grid-column-gap: 20px;
+	grid-row-gap: 20px;
+	max-width: 1024px;
+	margin: 0 auto;
+}
+
+.parent-html {
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(2, auto);
+}
+	
+.parent-css {
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(2, auto);
+}
+	
+.parent-protocols {
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: repeat(2, auto);
+}
+
+.div1 { grid-area: 1 / 1 / 2 / 2; }
+.div2 { grid-area: 1 / 2 / 2 / 3; }
+.div3 { grid-area: 1 / 3 / 2 / 4; }
+.div4 { grid-area: 2 / 1 / 3 / 2; }
+.div5 { grid-area: 2 / 2 / 3 / 3; }
+.div6 { grid-area: 1 / 1 / 2 / 2; }
+.div7 { grid-area: 1 / 2 / 2 / 3; }
+.div8 { grid-area: 1 / 3 / 2 / 4; }
+.div9 { grid-area: 2 / 1 / 3 / 2; }
+.div10 { grid-area: 2 / 2 / 3 / 3; }
+.div11 { grid-area: 2 / 3 / 3 / 4; }
+.div12 { grid-area: 1 / 1 / 2 / 2; }
+.div13 { grid-area: 1 / 2 / 2 / 3; }
+.div14 { grid-area: 2 / 1 / 3 / 2; }
+.div15 { grid-area: 2 / 2 / 3 / 3; }
+
+@media (max-width: 768px) {
+    .parent-html, .parent-css, .parent-protocols {
+		display: grid;
+		grid-column-gap: 20px;
+		grid-row-gap: 20px;
+		max-width: 768px;
+		margin: 0 auto;
+	}
+	
+	.parent-html {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: repeat(3, auto);
+	}
+	
+	.parent-css {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: repeat(3, auto);
+	}
+	
+	.parent-protocols {
+		grid-template-columns: repeat(1, 1fr);
+		grid-template-rows: repeat(4, auto);
+	}
+
+	.div1 { grid-area: 1 / 1 / 2 / 2; }
+	.div2 { grid-area: 1 / 2 / 2 / 3; }
+	.div3 { grid-area: 2 / 1 / 3 / 2; }
+	.div4 { grid-area: 2 / 2 / 3 / 3; }
+	.div5 { grid-area: 3 / 1 / 4 / 2; }
+	.div6 { grid-area: 1 / 1 / 2 / 2; }
+	.div7 { grid-area: 1 / 2 / 2 / 3; }
+	.div8 { grid-area: 2 / 1 / 3 / 2; }
+	.div9 { grid-area: 2 / 2 / 3 / 3; }
+	.div10 { grid-area: 3 / 1 / 4 / 2; }
+	.div11 { grid-area: 3 / 2 / 4 / 3; }
+	.div12 { grid-area: 1 / 1 / 2 / 2; }
+	.div13 { grid-area: 2 / 1 / 3 / 2; }
+	.div14 { grid-area: 3 / 1 / 4 / 2; }
+	.div15 { grid-area: 4 / 1 / 5 / 2; }
+}
+
+@media (max-width: 320px) {
+    .parent-html, .parent-css, .parent-protocols {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-column-gap: 20px;
+		grid-row-gap: 20px;
+		max-width: 320px;
+		margin: 0 auto;
+	}
+
+	.parent {
+		grid-template-rows: repeat(5, auto);
+	}
+	
+	.parent-css {
+		grid-template-rows: repeat(6, auto);
+	}
+	
+	.parent-protocols {
+		grid-template-rows: repeat(4, auto);
+	}
+
+	.div1 { grid-area: 1 / 1 / 2 / 2; }
+	.div2 { grid-area: 2 / 1 / 3 / 2; }
+	.div3 { grid-area: 3 / 1 / 4 / 2; }
+	.div4 { grid-area: 4 / 1 / 5 / 2; }
+	.div5 { grid-area: 5 / 1 / 6 / 2; }
+	.div6 { grid-area: 1 / 1 / 2 / 2; }
+	.div7 { grid-area: 2 / 1 / 3 / 2; }
+	.div8 { grid-area: 3 / 1 / 4 / 2; }
+	.div9 { grid-area: 4 / 1 / 5 / 2; }
+	.div10 { grid-area: 5 / 1 / 6 / 2; }
+	.div11 { grid-area: 6 / 1 / 7 / 2; }
+	.div12 { grid-area: 1 / 1 / 2 / 2; }
+	.div13 { grid-area: 2 / 1 / 3 / 2; }
+	.div14 { grid-area: 3 / 1 / 4 / 2; }
+	.div15 { grid-area: 4 / 1 / 5 / 2; }
+}
+
+.code-text {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 12px;
+}
+
+table {
+    margin: 0 auto;
+}
+
+th {
+    width: 75px;
+}
+
+#font-size-ex {
+    font-size: 24px;
+}
+
+#hr-line {
+    margin-bottom: -5px;
+}
+
+#new-line {
+    margin-bottom: 0;
+}
+
+button {
+	margin-bottom: 20px;
+}
+
+#background {
+    background: red;
+    padding: 15px 0px 15px 0px;
+}
+
+#opacity-ex-1 {
+    background: green;
+    width: 30px;
+    margin-bottom: -16px;
+    opacity: 1;
+}
+#opacity-ex-2 {
+    background: green;
+    width: 30px;
+    margin-bottom: -16px;
+    opacity: 0.75;
+}
+#opacity-ex-3 {
+    background: green;
+    width: 30px;
+    margin-bottom: -16px;
+    opacity: 0.5;
+}
+#opacity-ex-4 {
+    background: green;
+    width: 30px;
+    opacity: 0.25;
+}
+
+#border {
+    background: rgb(217, 217, 217);
+    height: 50px;
+    width: 50px;
+    border-bottom: 3px solid red;
+}

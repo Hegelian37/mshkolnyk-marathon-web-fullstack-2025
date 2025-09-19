@@ -1,0 +1,20 @@
+.japan {
+  width: 117px;
+  height: 117px;
+  background-color: #BC002D;
+  border-radius: 50%;
+  position: absolute;
+  left: 100.5px;
+  top: 123.5px;
+}
+
+.japan::before {
+  content: "";
+  position: absolute;
+  top: -43.5px;
+  left: -93.5px;
+  width: 300px;
+  height: 200px;
+  border: 2px solid #cfcfce;
+  z-index: -1;
+}

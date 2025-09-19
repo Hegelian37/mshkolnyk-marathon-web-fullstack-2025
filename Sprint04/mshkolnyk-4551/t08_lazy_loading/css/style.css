@@ -1,0 +1,45 @@
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+img {
+    width: 720px;
+    height: 480px;
+    margin: 10px 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.5s ease-in-out;
+}
+
+.lazy {
+    opacity: 0.3;
+}
+
+.loaded {
+    opacity: 1;
+}
+
+#counter {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 16px;
+    display: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#counter.complete {
+    background-color: green;
+}

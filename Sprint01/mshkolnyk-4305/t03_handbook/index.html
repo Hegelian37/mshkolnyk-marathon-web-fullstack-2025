@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="utf-8">
+		<title>Handbook</title>
+		<meta name="description" content="t03. Handbook">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+	<h1>Handbook</h1>
+	<h2>HTML</h2>
+	<div class="parent-html">
+		<div class="div1">
+            <h4>h1</h4>
+            <p>The h1 to h6 tags are used to define HTML headings</p>
+            <br><p class="code-text">&lt;h1>Title&lt;/h1></p>
+            <h1>Title</h1>
+        </div>
+		<div class="div2">
+            <h4>table</h4>
+            <p>defines an HTML table</p>
+            <br><p class="code-text">&lt;table>&lt;/table></p>
+            <table>
+                <tr>
+                    <th>Country</th>
+                    <th>Country</th>
+                    <th>Country</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>3</td>
+                </tr>
+            </table>
+        </div>
+		<div class="div3">
+            <h4>hr</h4>
+            <p>draws a horizontal line</p>
+            <br><p  class="code-text" id="hr-line">&lt;hr></p>
+            <hr>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diem nonummy nibh<hr>
+        </div>
+		<div class="div4">
+            <h4>input</h4>
+            <p>Designed to create text fields, various buttons, radio buttons and checkboxes</p>
+            <br><p class="code-text">&lt;input attributes></p>
+            <br><label><b>Your name</b></label>
+            <br><input attributes>
+            <h4 id="new-line">Question</h4>
+            <input type="radio">answer</input>
+            <br><input type="radio">answer</input>
+            <br><input type="radio">answer</input>
+        </div>
+		<div class="div5">
+            <h4>button</h4>
+            <p>Clickable button.</p>
+            <br><p class="code-text">&lt;button>Button&lt;button></p>
+            <button>Button</button>
+        </div>
+	</div>
+	<h2>CSS</h2>
+	<div class="parent-css">
+		<div class="div6">
+            <h4>background</h4>
+            <p>specifies the background of an element</p>
+            <br><p>background: [];</p>
+            <h4 id="background">Text</h4>
+        </div>
+		<div class="div7">
+            <h4>opacity</h4>
+            <p>specifies the opacity/transparency of an element</p>
+            <br><p>opacity: 0.8;</p>
+            <p id="opacity-ex-1">&nbsp</p>
+            <p id="opacity-ex-2">&nbsp</p>
+            <p id="opacity-ex-3">&nbsp</p>
+            <p id="opacity-ex-4">&nbsp</p>
+        </div>
+		<div class="div8">
+            <h4>line-height</h4>
+            <p>specifies the height of a line</p>
+            <br><p>line-height: 1.5;</p>
+            <br><p>Lorem ipsum dolor.</p>
+            <p>Lorem ipsum dolor.</p>
+        </div>
+		<div class="div9">
+            <h4>text-transform</h4>
+            <p>controls the capitalization of text</p>
+            <br><p>text-transform: uppercase;</p>
+            <br><p>LOREM Ipsum Dolor Sit AMET, CONSECTETUR adipisicing elit. VITAE, DOLORE.</p>
+        </div>
+		<div class="div10">
+            <h4>border</h4>
+            <p>specifies the style of the outline</p>
+            <br><p>border-bottom: 2px solid #666;</p>
+            <p id="border">&nbsp</p>
+        </div>
+		<div class="div11">
+            <h4>font-size</h4>
+            <p>specifies the font size of the item.<br>%,px,rem,inherit</p>
+            <p>font-size: 24px;</p>
+            <p id="font-size-ex">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ratione, esse.</p>
+        </div>
+	</div>
+	<h2>PROTOCOLS</h2>
+	<div class="parent-protocols">	
+		<div class="div12">
+            <h4>HTTP methods</h4>
+            <p>GET - use this type of request to retrieve resource representation/information only – and not to modify it in any way</p>
+            <p>POST - used to create a new resource into the collection of resources</p>
+            <p>PUT - use it primarily to update an existing resource (if the resource does not exist, then API may decide to create a new resource or not)</p>
+            <p>DELETE - used to delete resources (identified by the Request-URI)</p>
+            <p>PATCH - HTTP PATCH requests are to make partial updates on a resource</p>
+        </div>
+		<div class="div13">
+            <h4>HTTP status code</h4>
+            <p>1xx: Informational<br>example: 100 Continue</p>
+            <p>2xx: Success<br>example: 201 Created</p>
+            <p>3xx: Redirection<br>example: 301 Moved Permanently</p>
+            <p>4xx: Client Error<br>example: 404 Not Found</p>
+            <p>5xx: Server Error<br>example: 500 Internal Server Error</p>
+        </div>
+		<div class="div14">
+            <h4>DNS list by types</h4>
+            <p>A (Address record) - specifies an IPv4 address for a given host. A records are used for the conversion of domain names to corresponding IP addresses</p>
+            <p>AAAA (IPv6 address record) - specifies an IPv6 address for a given host. It works the same way as the A record, but the difference is the type of IP address</p>
+            <p>CNAME (Canonical Name record) - specifies a domain name that has to be queried to resolve the original DNS query. CNAME records are used to create aliases of domain names. These records are useful when we want to alias our domain to an external domain. In other cases, we can remove CNAME records and replace them with A records to decrease performance overhead</p>
+            <p>HINFO (Host Information records) - used to acquire general information about a host. The record specifies the type of CPU and OS. HINFO records allow using operating system-specific protocols when two hosts want to communicate. For security reasons, HINFO records are not typically used on public servers</p>
+            <p>ISDN (Integrated Services Digital Network records) - specifies an ISDN address for a host. An ISDN address is a telephone number that consists of a country code, a national destination code, an ISDN subscriber number, and optionally, an ISDN subaddress. The function of this record is a variation of the A resource record function</p>
+            <p>MX (Mail Exchanger record) - specifies a mail exchange server for a DNS domain name. The information is used by the Simple Mail Transfer Protocol (SMTP) to route emails to proper hosts. Typically, there is more than one mail exchange server for a DNS domain, and each of them has a set priority</p>
+            <p>NS (Name Server) - specifies an authoritative name server for a given host.</p>
+            <p>PTR (Reverse-lookup Pointer records) - As opposed to forward DNS resolution (A and AAAA DNS records), the PTR record is used to look up domain names based on an IP address</p>
+            <p>SOA (Start of Authority records) - The record specifies core information about a DNS zone, including the primary name server, the email of the domain administrator, the domain serial number, and several timers related to refreshing the zone</p>
+            <p>TXT (Text records) - The text record can hold arbitrary non-formatted text. Typically, the record is used by Sender Policy Framework (SPF) to prevent fake emails from appearing to be sent by you</p>
+        </div>
+		<div class="div15">
+            <h4>Identifying google's IP</h4>
+            <p>To identify google.com IP, follow these steps:</p>
+            <p>1. open Terminal</p>
+            <p>2. paste and run the command: nslookup google.com</p>
+            <p>As a result, you will receive the "name" and "address":
+            <br>Name: google.com.ua
+            <br>Address: 216.58.215.99
+            <br>Repeat steps 1 and 2 to identify google.com.ua IP</p>
+        </div>
+	</div>
+	</body>
+</html>

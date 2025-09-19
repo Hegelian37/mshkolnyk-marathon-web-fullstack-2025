@@ -1,0 +1,567 @@
+body {
+  font-family: "Iceberg", sans-serif;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.4) 100%),
+    url("/backgrounds/game2.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+/* Game Header */
+.users-info,
+.deck-area {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+    background-color: rgba(5, 69, 103, 0.7);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 70px 20px;
+    padding: 10px;
+}
+
+/*avatar*/
+.avatar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.frame-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: -6.5px;
+    left: -7px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.avatar {
+    position: relative;
+    width: 105px;
+    height: 105px;;
+}
+
+.img-avatar {
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    display: block;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 15px;
+    background-color: #0c0479;
+    border-radius: 3px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    z-index: 10;
+    text-shadow: 1px 1px #000;
+}
+
+.hp-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #42b30d;
+    transition: width 0.3s ease-out;
+}
+
+.mana-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mana-text {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #77bbff;
+}
+
+.mana-crystals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.mana-crystal {
+    width: 20px;
+    height: 20px;
+    background-image: url("/game_room/coin.png");
+    background-color: rgba(233, 172, 6);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center; 
+    border-radius: 50%;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.mana-crystal.filled {
+    opacity: 1;
+}
+
+/* Battlefield */
+.game-container {
+    width: 70%;
+    max-width: 990px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgb(42, 42, 42,0.4);
+    padding: 10px;
+    gap: 20px;
+    position: relative;
+    padding: 40px 10px;
+}
+
+.battlefield {
+    background-color: rgba(37, 136, 189, 0.1);
+    margin-top: 80px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5%;
+    height: 80%;
+    max-height: 410px;
+}
+
+.battlefield-row {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+.field-cell {
+    width: 25%;
+    height: 190px;
+    background-color: rgba(37, 136, 189, 0.3);
+    border-radius: 5px;
+    border: 1px solid rgba(3, 20, 133, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.field-cell.highlight {
+    background-color:  rgba(12, 82, 119, 0.4);
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+/* Deck Area */
+.deck-area {
+    /*width: 20%;
+    display: flex;
+    background-color: rgba(11, 97, 143, 0.7);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    margin-right: 0;
+    flex-direction: column;*/
+    justify-content:flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 130px;
+    margin-top: 10px;
+}
+
+.deck-image {
+    width: 110px;
+    height: 170px;
+    background-image: url("/game_room/deck.png");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #555;
+    border-radius: 5px;
+    position: relative;
+}
+
+.deck-count {
+    margin: 15px;
+    font-size: 14px;
+    color: #f8e794;
+}
+
+.game-info {
+    text-align: center;
+    width: 80%;
+    max-width: 150px;
+    height: 105px;
+    padding: 5px 10px;
+    background-color: #2a71a79e;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin: 40px;
+}
+
+.round-info {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.timer {
+    font-size: 18px;
+    color: #f6d12d;
+}
+
+.status-message {
+    font-size: 16px;
+    margin-top: 4px;
+    color: #87f3ff;
+}
+.game-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.control-button {
+    width: 5em;
+    height: 2em;
+    padding: 5px 10px;
+    background: linear-gradient(to bottom, #d9b643, #ac8d25);
+    color: rgb(244, 242, 229);
+    border: 1px solid #c0a12d;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    margin: 30px;
+}
+
+.control-button:hover {
+    background-color: #db7629;
+}
+
+.control-button:disabled {
+    background-color: #777;
+    cursor: not-allowed;
+}
+
+/* Hand Container */
+.hand-container {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    z-index: 10;
+}
+
+.hand {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    min-height: 150px;
+}
+
+
+/* Hand Opponent Card Styles */
+#opponent-hand{
+    position: absolute;
+    top: -60px;
+    margin: 0;
+    z-index: 1;
+}
+
+.visual-card {
+    width: 120px;
+    height: 180px;
+    gap: 10px;
+    background-image: url("/game_room/deck.png");
+    background-size: contain;
+    background-position: center;
+    border-radius: 5px;
+}
+.unter-deck{
+    position: absolute;
+    transform: rotate(-10deg);
+    bottom: 120px;
+}
+.first {
+    position: relative;
+    transform: rotate(10deg);
+    z-index: 2;
+}
+.second{
+    margin-top: 10px;
+}
+.third {
+    transform: rotate(-10deg);
+    z-index: 3;
+}
+/* Card Styles */
+.card {
+    min-width: 110px;
+    min-height: 150px;
+
+    max-width: 140px;
+    max-height: 200px;
+
+    background-color: #555;
+    border-radius: 5px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card.selected {
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+.card.unplayable {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.card-name {
+    /* text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; */
+    display: none;
+}
+
+.card-image {
+    height: 100%;
+    width: auto;
+    /* background-color: #777; */
+    margin-bottom: 5px;
+    border-radius: 3px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-stats {
+    display: flex;
+    z-index: 1;
+    justify-content: space-between;
+    margin-top: 1px;
+}
+
+.stat {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+    position: absolute;
+    bottom: -5px;
+    width: 25px;
+    height: 25px;
+}
+
+.attack {
+    background-color: #d9382c;
+    left: -5px;
+}
+
+.defense {
+    background-color: #2997f1;
+    right: -5px;
+}
+
+.cost {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #c98416;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+}
+
+
+/* Field Card (smaller version) */
+.field-card {
+    height: 90%;
+    width: 120px;
+    background-color: #555;
+    border-radius: 5px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.field-card .card-name {
+    font-size: 12px;
+    margin-bottom: 3px;
+    height: 15px;
+    display: none;
+}
+
+.field-card .card-image {
+    height: 100%;
+    width: auto;
+}
+
+.field-card .stat {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+}
+
+.field-card .cost {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+}
+/* Combat Animation */
+@keyframes attack {
+    0% { transform: translateY(0) scale(1); filter: brightness(1); }
+    50% { transform: translateY(-25px) scale(1.1); filter: brightness(1.3); }
+    100% { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+
+@keyframes defend {
+    0% { transform: scale(1); box-shadow: none; }
+    50% { transform: scale(0.85); box-shadow: 0 0 15px rgba(0, 255, 255, 0.6); }
+    100% { transform: scale(1); box-shadow: none; }
+}
+
+@keyframes damage {
+    0%, 100% { opacity: 1; filter: none; }
+    25%, 75% { opacity: 0.3; filter: hue-rotate(-20deg) saturate(2); }
+    50% { opacity: 0.1; filter: hue-rotate(20deg) saturate(3); }
+}
+
+.attacking {
+    animation: attack 0.6s ease-in-out;
+}
+
+.defending {
+    animation: defend 0.6s ease-in-out;
+}
+
+.damaged {
+    animation: damage 0.6s ease-in-out;
+}
+
+
+/* Game Over Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-image: url("/game_room/background_end.png");
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    width: 300px;
+}
+
+#game-over-message {
+    margin-top: 0;
+    color: #e3d2d0;
+}
+
+#play-again-button,
+#menu-button {
+    font-size: 18px;
+    margin-top: 15px;
+    margin: 20px;
+    padding: 5px 15px;
+    background: linear-gradient(to bottom, #8b0000, #5c0000);
+    color: #f5f5f5;
+    border: 2px solid darkred;
+    border-radius: 7px;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 -1px 1px rgba(255,255,255,0.1);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+/* @keyframes drawCardFromBottomRight {
+    0% {
+        transform: translate(200px, 300px) scale(0.1);
+        opacity: 0;
+    }
+    60% {
+        transform: translate(-10px, -10px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+}
+
+.card-animate-in {
+    animation: drawCardFromBottomRight 0.5s ease-out;
+    z-index: 1000;
+} */

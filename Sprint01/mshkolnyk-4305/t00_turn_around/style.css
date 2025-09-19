@@ -1,0 +1,7 @@
+.image {
+	margin: 75px;
+}
+
+.image:hover {
+	transform: rotate(-30deg);
+}

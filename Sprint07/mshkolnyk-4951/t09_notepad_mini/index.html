@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Notepad Mini</title>
+        <meta name="description" content="t09. Notepad Mini">
+        <style>
+            body {
+                margin: 20px;
+            }
+            
+            input, select, textarea, button {
+                display: block;
+                margin: 10px 0;
+            }
+            
+            ul {
+                padding-left: 0;
+            }
+            
+            li {
+                list-style: none;
+                margin: 5px 0;
+            }
+            
+            a {
+                margin-left: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Notepad Mini</h1>
+
+        <div>
+            <input id="noteName" placeholder="Name">
+            <select id="noteImportance">
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+            </select>
+            <textarea id="noteContent" placeholder="Text of note..."></textarea>
+            <button onclick="createNote()">Create</button>
+        </div>
+
+        <h2>List of notes</h2>
+        <ul id="noteList"></ul>
+
+        <div id="noteDetail"></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

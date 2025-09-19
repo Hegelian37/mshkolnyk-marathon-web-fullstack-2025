@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Settings</title>
+		<meta name="description" content="t05. Settings">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+    <div class="settings-container">
+        <h1>Settings</h1>
+        <div class="settings-panel">
+            <div id="typeface-container">
+                <div class="option-group">
+                    <label for="typeface" id="typeface-label">Typeface</label>
+                    <select id="typeface">
+                        <option>Acunim Pro</option>
+                        <option>Comic Sans</option>
+                        <option>Times New Roman</option>
+                    </select>
+                </div>
+            </div>
+            <div id="switch-container">
+                <div class="option">
+					<label>Dark UI</label>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div id="weight-container">
+                <div class="option-group">
+                    <label id="weight-label">Weight</label>
+                    <input type="radio" id="regular" name="font-weight" class="weight">
+					<label for="regular" class="weights">Regular</label>
+					<input type="radio" id="bold" name="font-weight" class="weight" checked>
+					<label for="bold" class="weights">Bold</label>
+                </div>
+            </div>
+            <div id="color-container">
+                <div class="option-group">
+                    <label>Color</label>
+                    <div class="color-options">
+                        <input type="checkbox" id="color-blue" class="color-checkbox">
+                        <label for="color-blue" class="color-label blue"></label>
+                    
+                        <input type="checkbox" id="color-green" class="color-checkbox">
+                        <label for="color-green" class="color-label green"></label>
+                    
+                        <input type="checkbox" id="color-pink" class="color-checkbox">
+                        <label for="color-pink" class="color-label pink"></label>
+                    
+                        <input type="checkbox" id="color-yellow" class="color-checkbox">
+                        <label for="color-yellow" class="color-label yellow"></label>
+                    
+                        <input type="checkbox" id="color-orange" class="color-checkbox" checked>
+                        <label for="color-orange" class="color-label orange"></label>
+                    </div>
+                </div>
+			</div>
+            <div id="size-container">
+                <div class="option-group">
+                    <label>Size</label>
+                    <input type="range" min="10" max="50" value="50" id="range">
+                    <div class="size-preview">
+						<p id="small-a">A</p>
+						<p id="large-a">A</p>
+                    </div>
+                </div>
+            </div>
+		</div>
+		<div class="settings-icons">
+			<img class="image" src="assets/images/artistic-brush.png" alt="brush">
+			<img class="image" src="assets/images/computer-screen.png" alt="screen">
+			<img class="image" src="assets/images/sms-speech-bubble.png" alt="bubble">
+			<img class="image" src="assets/images/user-icon.png" alt="user">
+		</div>
+		<div class="container-background"></div>
+	</div>
+	</body>
+</html>

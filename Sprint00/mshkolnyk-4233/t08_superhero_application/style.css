@@ -1,0 +1,123 @@
+body {
+    background-color: white;
+}
+
+form {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    border: 1px solid black;
+    background-color: white;
+}
+
+fieldset {
+    border: 1px solid black;
+    margin-bottom: 5px;
+    padding: 15px;
+}
+
+label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inline-group {
+    display: flex;
+    gap: 5px;
+}
+
+.inline-group input {
+    width: auto;
+}
+
+#label-text {
+    display: inline;
+    position: relative;
+    top: -3px;
+    font-weight: normal;
+}
+
+textarea {
+    width: 514px;
+    height: 80px;
+    padding: 5px;
+    border: 1px solid #ccc;
+}
+
+#label-photo {
+    display: inline;
+    font-weight: normal;
+}
+
+#photo {
+    width: 225px;
+    padding: 5px;
+    border: 1px solid #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    resize: none;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.checkbox-group label {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#control-label {
+    display: inline-flex;
+}
+
+#control-level {
+    display: inline-flex;
+    width: auto;
+    vertical-align: middle;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.radio-group label {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.buttons {
+    text-align: left;
+	border: none;
+	position: relative;
+	left: -15px;
+}
+
+button {
+    padding: 5px 10px;
+    border: 1px solid black;
+    background-color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: lightgray;
+}

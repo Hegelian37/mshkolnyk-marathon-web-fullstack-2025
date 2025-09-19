@@ -1,0 +1,62 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.block {
+    width: 100px;
+    height: 100px;
+    transform: rotate(45deg);
+    position: absolute;
+    cursor: pointer;
+    border: 4px solid black;
+    transition: all 0s ease;
+}
+
+.block.one {
+    left: 25%;
+    top: 15%;
+    background: red;
+}
+
+.block.two {
+    left: 45%;
+    top: 25%;
+    background: blue;
+}
+
+.block.thr {
+    left: 35%;
+    top: 45%;
+    background: yellow;
+}
+
+.block.for {
+    left: 75%;
+    top: 35%;
+    background: green;
+}
+
+.block.fiv {
+    left: 55%;
+    top: 65%;
+    background: purple;
+}
+
+.block.six {
+    left: 65%;
+    top: 75%;
+    background: orangered;
+}
+
+.block.draggable {
+    cursor: move;
+}
+
+.block.disabled {
+    border: 4px dotted black;
+    cursor: auto;
+}

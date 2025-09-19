@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Main</title>
+    <meta name="description" content="Main Page">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Welcome to the Main Page</h1>
+    <h2>Welcome, <span id="username"></span>!</h2>
+    <p>Status: <span id="status"></span></p>
+    <form action="/logout" method="POST">
+        <button type="submit">Log Out</button>
+    </form>
+
+    <script>
+        document.getElementById("username").innerText = "{{username}}";
+        document.getElementById("status").innerText = "{{status}}";
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+div {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+input {
+	height: 2em;
+	width: 100%;
+	padding: 0 10px;
+	margin: 0px;
+	border-radius: 3px;
+	color: green;
+}
+
+input:focus {
+	outline: none;
+	border: 2px solid blue;
+}
+
+button {
+	padding: 0 10px;
+	margin: 0px;
+	border-radius: 3px;
+	color: green;
+	cursor: pointer;
+}
+
+input:hover, button:hover {
+	color: red;
+}

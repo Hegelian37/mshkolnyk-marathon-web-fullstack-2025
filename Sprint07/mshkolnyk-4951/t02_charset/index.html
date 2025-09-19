@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Charset</title>
+        <meta name="description" content="t02. Charset">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            textarea {
+                width: 300px;
+                height: 50px;
+                margin-bottom: 10px;
+                resize: none;
+            }
+
+            select, button, input {
+                margin: 5px 0;
+            }
+
+            .output-label {
+                margin-top: 15px;
+                font-weight: bold;
+            }
+
+            #outputArea {
+                margin-top: 20px;
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Charset</h1>
+
+        <label for="inputString">Change charset:</label>
+        <input type="text" id="inputString" placeholder="Input string"><br>
+
+        <label for="charsetSelect">Select charset or several charsets:</label><br>
+        <select id="charsetSelect" multiple size="3">
+            <option value="utf-8">UTF-8</option>
+            <option value="iso-8859-1">ISO-8859-1</option>
+            <option value="windows-1252">Windows-1252</option>
+        </select><br>
+
+        <button onclick="changeCharset()">Change charset</button>
+        <button onclick="clearFields()">Clear</button>
+
+        <div id="outputArea">
+            <div class="output-label">Input string:</div>
+            <textarea id="inputDisplay" readonly placeholder="Input text will appear here"></textarea><br>
+
+            <div class="output-label">UTF-8:</div>
+            <textarea id="outputUtf8" readonly placeholder="Converted text (UTF-8) will appear here"></textarea><br>
+
+            <div class="output-label">ISO-8859-1:</div>
+            <textarea id="outputIso" readonly placeholder="Converted text (ISO-8859-1) will appear here"></textarea><br>
+
+            <div class="output-label">Windows-1252:</div>
+            <textarea id="outputWin" readonly placeholder="Converted text (Windows-1252) will appear here"></textarea><br>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

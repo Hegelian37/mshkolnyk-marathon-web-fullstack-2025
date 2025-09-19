@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main menu</title>
+    <link rel="stylesheet" href="/styles/main-menu.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="bgMusic" src="/audio/menu-music.mp3" autoplay loop></audio>
+
+    <button id="toggleMusic">🔊</button>
+
+    <canvas id="snow"></canvas>
+    <div class="container">
+        <div id="userInfoContainer">
+            <div id="frame">
+                <img id="userAvatar" src="/avatars/default_avatar.png" alt="User Avatar">
+                <!-- <img id="userAvatar" src="/avatars/drogon_avatar.jpg" alt="User Avatar"> -->
+                <img id="frameImage" src="/frame/frame_user.png" alt="frame">
+            </div>
+
+            <p>Welcome <span>User</span></p>
+    
+            <p>Wins: <span>0</span></p>
+            <p>Losses: <span>0</span></p>
+    
+            <button id="openProfileEdit">Change</button>
+        </div>
+    
+        <div id="mainMenuContainer">
+            <!-- <h2>Main menu</h2> -->
+            <h1>Ice Breaker</h1>
+            <button class="menu-button" id="start">Start the game</button>
+            <button class="menu-button" onclick="window.location.href='/settings'">Settings</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay hidden"></div>
+
+    <div id="loadingOverlay" class="hidden">
+        <div class="loader-wrapper">
+            <div class="loader"></div>
+            <p class="loading-text">Waiting for another player...</p>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <span id="closeModal" class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form form id="editProfileForm" method="POST" action="/main-menu">
+                <div class="profile-field">
+                    <label>Login:<input class="field-input hidden" type="text" name="login" value=""></label>
+                    <span class="field-value" id="loginValue">User</span>
+                    <button class="edit-btn" type="button">&#128393;</button>
+                </div>
+
+                <div class="profile-field">
+                    <label>Change avatar:<input class="field-input hidden" type="text" name="login" value=""></label>
+                    <input type="file" id="avatarInput" accept="image/*">
+                </div>
+
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+    <script src="/snow/snow.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        const startButton = document.getElementById('start');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        startButton.addEventListener('click', () => {
+            loadingOverlay.classList.remove('hidden');
+            socket.emit('joinQueue');
+        });
+
+        socket.on('startGame', ({ roomId }) => {
+            loadingOverlay.classList.add('hidden');
+            window.location.href = `/game-room?room=${roomId}`;
+        });
+
+        // Opening/closing a modal window
+        const openBtn = document.getElementById('openProfileEdit');
+        const modal = document.getElementById('profileModal');
+        const closeBtn = document.getElementById('closeModal');
+
+        openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+        closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+        openBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('visible');
+                overlay.classList.add('visible');
+            }, 10);
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('visible');
+            overlay.classList.remove('visible');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                overlay.classList.add('hidden');
+            }, 1200);
+        });
+
+        //
+        const editBtn = document.querySelector('.edit-btn');
+        const input = document.querySelector('.field-input');
+        const span = document.querySelector('.field-value');
+
+        editBtn.addEventListener('click', () => {
+            input.classList.toggle('hidden');
+            span.classList.toggle('hidden');
+            if (!input.classList.contains('hidden')) {
+                input.focus();
+            }
+        });
+
+        document.getElementById('editProfileForm').addEventListener('submit', e => {
+            span.textContent = input.value;
+        });
+
+        //
+        const bgMusic = document.getElementById('bgMusic');
+        const toggleBtn = document.getElementById('toggleMusic');
+
+        let isPlaying = true;
+
+        window.addEventListener('load', () => {
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    isPlaying = false;
+                    toggleBtn.textContent = '🔇';
+                });
+            }
+        });
+
+        toggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                toggleBtn.textContent = '🔇';
+            } else {
+                bgMusic.play();
+                toggleBtn.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Установить громкость из localStorage
+        const savedVolume = localStorage.getItem('musicVolume');
+        if (savedVolume !== null) {
+            bgMusic.volume = parseFloat(savedVolume);
+        }
+
+        // Функция для обновления громкости извне
+        window.updateMusicVolume = (value) => {
+            bgMusic.volume = value;
+            localStorage.setItem('musicVolume', value);
+        };
+    </script>
+</body>
+</html>

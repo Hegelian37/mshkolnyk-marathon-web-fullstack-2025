@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background: linear-gradient(to right, #156ea6 50%, #a61717 50%);
+    color: white;
+    text-align: center;
+	border-bottom: 3px solid white;
+    padding: 10px 0;
+}
+
+/* Navigation */
+nav {
+	background: linear-gradient(to right, #156ea6 50%, #a61717 50%);
+    padding: 10px;
+}
+
+.menu {
+    list-style: none;
+	font-family: Verdana, sans-serif;
+    display: flex;
+    justify-content: space-around;
+}
+
+.menu-item {
+	width: 135px;
+    position: relative;
+	text-align: center;
+}
+
+.menu-item > a {
+	color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+}
+
+.submenu {
+	width: 135px;
+    list-style: none;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+.submenu-item > a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+}
+
+.subsubmenu {
+	width: 120px;
+    list-style: none;
+    display: none;
+    position: absolute;
+    top: 0;
+}
+
+.menu-item:nth-child(1) .submenu .subsubmenu {
+    left: 100%;
+}
+
+.menu-item:nth-child(2) .submenu .subsubmenu {
+    right: 100%;
+}
+
+.menu-item:nth-child(1) > a,
+.menu-item:nth-child(1) .submenu,
+.menu-item:nth-child(1) .submenu .subsubmenu {
+    background-color: #156ea6;
+}
+
+.menu-item:nth-child(1):hover > a,
+.menu-item:nth-child(1) .submenu-item:hover > a,
+.menu-item:nth-child(1) .subsubmenu li a:hover {
+    background-color: #0000ba;
+	font-weight: bold;
+}
+
+.menu-item:nth-child(2) > a,
+.menu-item:nth-child(2) .submenu,
+.menu-item:nth-child(2) .submenu .subsubmenu {
+    background-color: #a61717;
+}
+
+.menu-item:nth-child(2):hover > a,
+.menu-item:nth-child(2) .submenu-item:hover > a,
+.menu-item:nth-child(2) .subsubmenu li a:hover {
+    background-color: #701000;
+	font-weight: bold;
+}
+
+.subsubmenu li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+}
+
+/* Submenus */
+.menu-item:hover > .submenu {
+    display: block;
+}
+
+.submenu-item:hover > .subsubmenu {
+    display: block;
+}

@@ -1,0 +1,41 @@
+#container {
+    font-family: Verdana, sans-serif;
+    width: 50%;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+img {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+@keyframes moveBackAndForth {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(50px); }
+    67% { transform: translateX(-50px); }
+    100% { transform: translateX(0); }
+}
+
+.animate-move {
+    animation: moveBackAndForth 0.5s linear infinite;
+}
+
